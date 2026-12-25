@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f4b">
+  <meta name="description" content="Request an appointment with the Northstar Medical Center care team.">
+  <title>Request an Appointment | Northstar Medical Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="appointment-page">
+  <div class="topbar"><div class="container topbar-inner"><span>Compassionate care, close to home.</span><a href="tel:+15550142200">Questions? Call <strong>(555) 014-2200</strong></a></div></div>
+  <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html" aria-label="Northstar Medical Center home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M16 5h8v11h11v8H24v11h-8V24H5v-8h11z"/></svg></span><span class="brand-name">northstar<span>MEDICAL CENTER</span></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button><nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#about">About us</a><a href="index.html#doctors">Our doctors</a><a href="index.html#services">Services</a><a href="index.html#contact">Contact</a><a class="button button-small active" href="appointment.html" aria-current="page">Book an appointment <span aria-hidden="true">↗</span></a></nav></div></header>
+  <main>
+    <section class="booking-hero"><div class="container"><span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> YOUR NEXT STEP STARTS HERE</span><h1>Let's get you feeling <em>your best.</em></h1><p>Tell us a little about yourself and the care you need. Our team will be in touch to confirm your visit.</p><div class="breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Request an appointment</span></div></div></section>
+    <section class="booking-section"><div class="container booking-layout">
+      <div class="booking-form-wrap">
+        <div class="form-heading"><span class="eyebrow">APPOINTMENT REQUEST</span><h2>A few details, <em>then you're all set.</em></h2><p>Fields marked <span class="required-star">*</span> are required.</p></div>
+        <form id="appointment-form" novalidate>
+          <div class="form-section-title"><span>01</span><h3>About you</h3></div>
+          <div class="form-grid">
+            <div class="field field-wide"><label for="patient-name">Full name <span class="required-star">*</span></label><input id="patient-name" name="name" type="text" autocomplete="name" placeholder="e.g. Jamie Morgan" required minlength="2" maxlength="80"><small class="field-error" id="patient-name-error"></small></div>
+            <div class="field"><label for="age">Age <span class="required-star">*</span></label><input id="age" name="age" type="number" inputmode="numeric" placeholder="Your age" min="1" max="120" required><small class="field-error" id="age-error"></small></div>
+            <div class="field"><label for="gender">Gender <span class="required-star">*</span></label><select id="gender" name="gender" required><option value="" disabled selected>Select an option</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select><small class="field-error" id="gender-error"></small></div>
+            <div class="field"><label for="phone">Mobile number <span class="required-star">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. (555) 123-4567" required><small class="field-hint">Include your area or country code.</small><small class="field-error" id="phone-error"></small></div>
+            <div class="field"><label for="email">Email address <span class="required-star">*</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><small class="field-error" id="email-error"></small></div>
+          </div>
+          <div class="form-section-title form-section-spaced"><span>02</span><h3>Your visit</h3></div>
+          <div class="form-grid">
+            <div class="field"><label for="department">Department <span class="required-star">*</span></label><select id="department" name="department" required><option value="" disabled selected>Choose a department</option><option>Cardiology</option><option>Family Medicine</option><option>Orthopedics</option><option>Women's Health</option><option>General Practice</option></select><small class="field-error" id="department-error"></small></div>
+            <div class="field"><label for="doctor">Preferred doctor <span class="required-star">*</span></label><select id="doctor" name="doctor" required disabled><option value="" selected>Choose a department first</option></select><small class="field-error" id="doctor-error"></small></div>
+            <div class="field"><label for="date">Preferred date <span class="required-star">*</span></label><input id="date" name="date" type="date" required><small class="field-hint">Please choose a future date.</small><small class="field-error" id="date-error"></small></div>
+            <div class="field"><label for="time">Preferred time <span class="required-star">*</span></label><select id="time" name="time" required><option value="" disabled selected>Choose a time</option><option>Morning (8 am – 12 pm)</option><option>Afternoon (12 pm – 4 pm)</option><option>Late afternoon (4 pm – 6 pm)</option></select><small class="field-error" id="time-error"></small></div>
+            <div class="field field-wide"><label for="reason">How can we help? <span class="required-star">*</span></label><textarea id="reason" name="reason" rows="4" placeholder="Briefly tell us what brings you in today." required minlength="5" maxlength="500"></textarea><div class="textarea-meta"><small>Share only what you're comfortable telling us.</small><small id="reason-count">0 / 500</small></div><small class="field-error" id="reason-error"></small></div>
+          </div>
+          <div class="form-notice"><span aria-hidden="true">ⓘ</span><p><strong>Just so you know:</strong> This is a demonstration website. Your appointment request is not transmitted or saved. Please call the clinic to arrange a real visit.</p></div>
+          <button class="button button-dark submit-button" type="submit">Submit appointment request <span aria-hidden="true">↗</span></button>
+          <p class="form-privacy">Your details are only used to display this demo confirmation; nothing is sent to a server.</p>
+        </form>
+        <section class="success-panel" id="success-panel" hidden tabindex="-1" aria-labelledby="success-title" aria-live="polite">
+          <div class="success-icon" aria-hidden="true">✓</div><span class="eyebrow">REQUEST RECEIVED</span><h2 id="success-title">You're in good hands.</h2><p class="success-lead">Your appointment has been successfully registered!</p><p class="success-explanation">This is a demonstration only. Your request was not sent to the hospital or saved permanently.</p>
+          <div class="confirmation-details"><h3>Your appointment details</h3><dl id="confirmation-list"></dl></div><a class="button button-dark" href="index.html">Back to home <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+      <aside class="booking-aside">
+        <div class="aside-card"><span class="aside-icon" aria-hidden="true">✳</span><span class="eyebrow eyebrow-light">HERE TO HELP</span><h2>Not sure where to start?</h2><p>Our friendly team can help you find the right care and answer your questions.</p><a class="aside-phone" href="tel:+15550142200">(555) 014-2200 <span aria-hidden="true">↗</span></a><small>Monday–Friday, 8 am–6 pm</small></div>
+        <div class="aside-note"><span aria-hidden="true">♡</span><p>“I felt listened to, cared for, and completely at ease from the moment I arrived.”</p><small>— A Northstar patient</small></div>
+        <div class="aside-emergency"><strong>Need emergency care?</strong><p>Call your local emergency services or come to our emergency department. We're open 24/7.</p></div>
+      </aside>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M16 5h8v11h11v8H24v11h-8V24H5v-8h11z"/></svg></span><span class="brand-name">northstar<span>MEDICAL CENTER</span></span></a><p>Thoughtful care for all of life's moments.<br>Here for you, every step of the way.</p><a class="footer-book" href="index.html#contact">Get in touch <span aria-hidden="true">↗</span></a></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> Northstar Medical Center. All rights reserved.</span><span>Care that puts people first. <span class="footer-heart">♥</span></span><span class="demo-note">Student demonstration website. No real appointments are booked or stored.</span></div></footer>
+</body>
+</html>
